@@ -1,6 +1,5 @@
 "use server";
 
-import type { SearchParams } from "next/dist/server/request/search-params";
 import queryString from "query-string";
 
 const BASE_URL = process.env.COINGECKO_BASE_URL;
@@ -9,9 +8,13 @@ const API_KEY = process.env.COINGECKO_API_KEY;
 if (!BASE_URL) throw new Error("Could not get base url");
 if (!API_KEY) throw new Error("Could not get Api key");
 
+type Params = {
+  [key: string]: string | string[] | number | boolean | undefined;
+};
+
 export async function fetcher<T>(
   endpoint: string,
-  params?: SearchParams,
+  params?: Params,
   revalidate: number = 60,
 ): Promise<T | undefined> {
   const url = queryString.stringifyUrl(
