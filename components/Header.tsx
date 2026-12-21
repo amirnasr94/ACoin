@@ -21,7 +21,7 @@ export default function Header() {
             </li>
             <li>
               <Link
-                href="/"
+                href="/coins"
                 className={buttonVariants({
                   variant: "ghost",
                 })}
