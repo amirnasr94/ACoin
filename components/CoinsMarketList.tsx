@@ -23,16 +23,9 @@ export default async function CoinsMarketList({ searchParams }: SearchParams) {
 
   const data = await fetcher<CoinMarketData[]>("coins/markets", {
     vs_currency: "usd",
-    order: "market_cap_desc",
     per_page: perPage,
     page: currentPage,
-    sparlink: false,
-    price_change_percentage: "24h",
   });
-
-  if (!data) {
-    return <div>There is a problem</div>;
-  }
 
   return (
     <section className="mt-16 space-y-5">
@@ -50,16 +43,21 @@ export default async function CoinsMarketList({ searchParams }: SearchParams) {
         <TableBody>
           {data?.map((coin) => (
             <TableRow key={coin.id}>
-              <TableCell>{coin.market_cap_rank}</TableCell>
+              <TableCell>#{coin.market_cap_rank}</TableCell>
               <TableCell>
-                <div>
+                <div className="flex items-center gap-x-1.5">
                   <Image
                     src={coin.image}
-                    width={30}
-                    height={30}
+                    width={35}
+                    height={35}
                     alt={coin.name}
                   />
-                  <span>{coin.symbol}</span>
+                  <div className="flex flex-col">
+                    <span className="font-black">{coin.name}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {coin.symbol}
+                    </span>
+                  </div>
                 </div>
               </TableCell>
               <TableCell>{formatCurrency(coin.price_change_24h)}</TableCell>
